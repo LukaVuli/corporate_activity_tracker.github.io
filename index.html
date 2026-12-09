@@ -30,6 +30,9 @@
       --warm: #ebae7e;
       --accent: #e66c27;
 
+      /* Text on the white cards is pure black. Only the card titles and the site title keep a color. */
+      --text: #000000;
+
       /* Every surface is pure white, and all text but the site title sits on one. Only wells and rules are tinted. */
       --card: #ffffff;
       --well: #eceff3;
@@ -64,13 +67,14 @@
 
     body {
       font-family: var(--font-body);
-      color: var(--ink);
+      color: var(--text);
       background: var(--ink);
       line-height: 1.55;
       position: relative;
     }
 
-    /* Dusk sunset behind the whole page. It is fixed to the window, so the full sky shows at every scroll position.
+    /* Hills at dusk behind the whole page: a night sky, a strip of sunset glow, then navy hills in front.
+       It is fixed to the window, so the full scene shows at every scroll position.
        The script after the .sky element draws the paper-cut layers on the canvas; this gradient shows if it cannot run. */
     .sky {
       position: fixed;
@@ -82,21 +86,18 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background:
-        radial-gradient(ellipse 120% 42% at 50% 100%, rgba(255, 206, 140, 0.5) 0%, rgba(255, 206, 140, 0) 72%),
-        linear-gradient(
-          to bottom,
-          #0a1633 0%,
-          #12264f 14%,
-          #1e3d6e 28%,
-          #44548a 42%,
-          #7f7a9f 54%,
-          #b98d97 65%,
-          #e3a586 75%,
-          #ebae7e 82%,
-          #ea8a48 92%,
-          #e66c27 100%
-        );
+      background: linear-gradient(
+        to bottom,
+        #0a1633 0%,
+        #12264f 22%,
+        #18315f 40%,
+        #897d9e 45%,
+        #ca9790 54%,
+        #e9ab80 62%,
+        #1e3d6e 68%,
+        #172f5c 80%,
+        #0a1633 100%
+      );
     }
 
     .sky canvas {
@@ -175,12 +176,17 @@
 
     .hero-card p {
       max-width: none;
-      color: var(--ink-soft);
+      color: var(--text);
       font-size: 1rem;
     }
 
     .hero-card p a {
-      color: var(--brand);
+      color: var(--text);
+    }
+
+    /* The recession probabilities are the one thing in the text that should stand out */
+    .hero-card p strong {
+      font-weight: 600;
     }
 
     .hero-actions {
@@ -196,7 +202,7 @@
       justify-content: center;
       text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 500;
       padding: 0.62rem 0.95rem;
       border-radius: 11px;
       border: 1px solid transparent;
@@ -207,6 +213,7 @@
     .btn.primary {
       background: var(--brand);
       color: #ffffff;
+      font-weight: 600;
     }
 
     .btn.primary:hover {
@@ -215,7 +222,7 @@
 
     .btn.secondary {
       background: #ffffff;
-      color: var(--brand);
+      color: var(--text);
       border-color: rgba(var(--brand-rgb), 0.35);
     }
 
@@ -235,7 +242,7 @@
     }
 
     .section-subtitle {
-      color: var(--ink-soft);
+      color: var(--text);
       margin-bottom: 1.1rem;
       max-width: 76ch;
       font-size: 0.95rem;
@@ -295,6 +302,16 @@
       z-index: 1;
     }
 
+    /* A photo taken from further away, enlarged around the face to match the other portraits */
+    .author-photo.zoomed {
+      overflow: hidden;
+    }
+
+    .author-photo.zoomed img {
+      transform: scale(1.5);
+      transform-origin: 50% 22%;
+    }
+
     .fallback-initials {
       width: 54px;
       height: 54px;
@@ -313,20 +330,21 @@
 
     .author-body h3 {
       font-size: 0.98rem;
+      font-weight: 600;
       margin-bottom: 0.05rem;
     }
 
     .author-body p {
-      color: var(--ink-soft);
+      color: var(--text);
       font-size: 0.86rem;
       margin-bottom: 0.3rem;
     }
 
     .author-body a {
-      color: var(--brand);
+      color: var(--text);
       text-decoration: none;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 400;
     }
 
     .author-body a:hover {
@@ -563,7 +581,7 @@
       padding: 0.68rem 0.78rem;
       font: inherit;
       font-size: 0.9rem;
-      color: var(--ink);
+      color: var(--text);
       min-height: 44px;
     }
 
@@ -575,13 +593,13 @@
     .clear-search {
       border: 1px solid var(--line);
       background: #ffffff;
-      color: var(--ink-soft);
+      color: var(--text);
       border-radius: 8px;
       min-height: 44px;
       padding: 0 0.85rem;
       font: inherit;
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       transition: 0.16s ease;
       display: none;
@@ -622,8 +640,8 @@
       padding: 0.25rem 0.35rem;
       font: inherit;
       font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink);
+      font-weight: 400;
+      color: var(--text);
       background: #fff;
       width: 100%;
     }
@@ -643,11 +661,11 @@
     .chip {
       border: 1px solid var(--line);
       background: #ffffff;
-      color: var(--ink-soft);
+      color: var(--text);
       border-radius: 8px;
       padding: 0.44rem 0.64rem;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       transition: 0.16s ease;
     }
@@ -659,7 +677,7 @@
 
     .chip.active {
       background: rgba(var(--brand-rgb), 0.1);
-      color: var(--brand);
+      color: var(--text);
       border-color: rgba(var(--brand-rgb), 0.35);
     }
 
@@ -723,8 +741,8 @@
     .series-name {
       font-size: 0.84rem;
       line-height: 1.28;
-      font-weight: 700;
-      color: var(--ink);
+      font-weight: 500;
+      color: var(--text);
       overflow-wrap: anywhere;
     }
 
@@ -738,10 +756,10 @@
     .series-category {
       border: 1px solid rgba(var(--brand-rgb), 0.2);
       border-radius: 8px;
-      color: var(--brand);
+      color: var(--text);
       background: rgba(var(--brand-rgb), 0.06);
       font-size: 0.66rem;
-      font-weight: 800;
+      font-weight: 500;
       line-height: 1;
       padding: 0.22rem 0.34rem;
       text-transform: uppercase;
@@ -761,7 +779,7 @@
       border: 1px dashed var(--line);
       border-radius: 12px;
       padding: 0.9rem;
-      color: var(--ink-soft);
+      color: var(--text);
       font-size: 0.9rem;
     }
 
@@ -778,12 +796,13 @@
 
     .focus-head h3 {
       font-size: 1.03rem;
+      font-weight: 600;
       line-height: 1.35;
       margin-bottom: 0.08rem;
     }
 
     .focus-head p {
-      color: var(--ink-soft);
+      color: var(--text);
       font-size: 0.83rem;
     }
 
@@ -799,7 +818,7 @@
     .chart-loading {
       display: grid;
       place-items: center;
-      color: var(--ink-soft);
+      color: var(--text);
       font-size: 0.9rem;
     }
 
@@ -819,21 +838,21 @@
 
     .stat-label {
       font-size: 0.72rem;
-      color: var(--ink-soft);
+      color: var(--text);
       margin-bottom: 0.06rem;
       display: block;
     }
 
     .stat-value {
       font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink);
+      font-weight: 500;
+      color: var(--text);
     }
 
     .stat-date {
       display: block;
       font-size: 0.7rem;
-      color: var(--ink-soft);
+      color: var(--text);
       margin-top: 0.05rem;
     }
 
@@ -851,7 +870,7 @@
 
     footer {
       padding: 0 0 2rem;
-      color: var(--ink-soft);
+      color: var(--text);
       font-size: 0.88rem;
     }
 
@@ -916,13 +935,13 @@
     }
 
     .section-subtitle strong {
-      color: var(--brand);
+      color: var(--text);
       font-weight: 700;
     }
 
     .bibtex-link {
-      color: var(--brand);
-      font-weight: 700;
+      color: var(--text);
+      font-weight: 400;
       text-decoration: underline;
       cursor: pointer;
     }
@@ -940,7 +959,7 @@
       font-size: 0.82rem;
       white-space: pre-wrap;
       word-break: break-word;
-      color: var(--ink);
+      color: var(--text);
       margin-bottom: 0.5rem;
     }
 
@@ -969,7 +988,7 @@
       font-family: var(--font-mono);
       font-size: 0.8rem;
       line-height: 1.5;
-      color: var(--ink);
+      color: var(--text);
       overflow-wrap: anywhere;
     }
 
@@ -978,10 +997,10 @@
       border: 0;
       border-left: 1px solid rgba(var(--brand-rgb), 0.35);
       background: transparent;
-      color: var(--brand);
+      color: var(--text);
       font: inherit;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 500;
       padding: 0 0.95rem;
       cursor: pointer;
       transition: 0.16s ease;
@@ -1026,7 +1045,8 @@
 <body>
   <div class="sky" aria-hidden="true"><canvas id="skyCanvas"></canvas></div>
   <script>
-    /* Paper-cut sky: a sun and seven flat layers with wavy edges, in the Kyoto sunset colors.
+    /* Paper-cut sky: a sun and seven flat layers with wavy edges. The three furthest layers are the
+       sunset glow in the Kyoto colors; the four in front are navy hills.
        The layers slide up at different speeds as the page scrolls. */
     (function () {
       var canvas = document.getElementById("skyCanvas");
@@ -1034,7 +1054,7 @@
       var ctx = canvas.getContext("2d");
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      /* The same stops as the .sky gradient in the stylesheet, as [position, [r, g, b]] */
+      /* The Kyoto dusk colors from night to sunset, as [position, [r, g, b]] */
       var STOPS = [
         [0, "#0a1633"], [0.14, "#12264f"], [0.28, "#1e3d6e"], [0.42, "#44548a"], [0.54, "#7f7a9f"],
         [0.65, "#b98d97"], [0.75, "#e3a586"], [0.82, "#ebae7e"], [0.92, "#ea8a48"], [1, "#e66c27"]
@@ -1068,6 +1088,9 @@
           return s / 4294967296;
         };
       }
+
+      /* Layer colors, furthest back first: three bands of sunset glow, then four navy hills */
+      var BANDS = [rgb(colorAt(0.56)), rgb(colorAt(0.69)), rgb(colorAt(0.8)), "#1e3d6e", "#172f5c", "#10224a", "#0a1633"];
 
       var W = 0;
       var H = 0;
@@ -1103,7 +1126,7 @@
         ctx.fill();
 
         /* layers, back to front, each a sum of three sine waves */
-        var layers = 7;
+        var layers = BANDS.length;
         var random = stream(41);
         for (var n = 0; n < layers; n += 1) {
           var base = H * (0.4 + 0.088 * n) - scrolled * H * 0.022 * (n + 1);
@@ -1114,7 +1137,7 @@
           var p1 = random() * 6.28;
           var p2 = random() * 6.28;
           var p3 = random() * 6.28;
-          ctx.fillStyle = rgb(colorAt(0.4 + 0.6 * (n / (layers - 1))));
+          ctx.fillStyle = BANDS[n];
           ctx.beginPath();
           ctx.moveTo(0, H);
           for (var x = 0; x <= W + 8; x += 8) {
@@ -1317,7 +1340,7 @@
           </article>
 
           <article class="author-card">
-            <div class="author-photo">
+            <div class="author-photo zoomed">
               <span class="fallback-initials" aria-hidden="true">LV</span>
               <img src="Photos/LukaVulicevic%20MED.jpg" alt="Luka Vulicevic" loading="lazy" onerror="this.remove();">
             </div>
@@ -1744,16 +1767,16 @@
             xaxis: {
               showgrid: true,
               gridcolor: cssVar("--grid"),
-              tickfont: { color: cssVar("--ink-soft"), size: 11 },
+              tickfont: { color: cssVar("--text"), size: 11 },
               rangeslider: { visible: true, bgcolor: cssVar("--well"), bordercolor: cssVar("--line"), thickness: 0.1 }
             },
             yaxis: {
               showgrid: true,
               gridcolor: cssVar("--grid"),
-              tickfont: { color: cssVar("--ink-soft"), size: 11 },
+              tickfont: { color: cssVar("--text"), size: 11 },
               autorange: true
             },
-            font: { family: cssVar("--font-body"), color: cssVar("--ink"), size: 12 },
+            font: { family: cssVar("--font-body"), color: cssVar("--text"), size: 12 },
             showlegend: false,
             shapes: nberShapes(rows[0][0], rows[rows.length - 1][0])
           };
@@ -1921,7 +1944,7 @@
       const asOfDate = concurrent ? formatSummaryDate(concurrent[0]) : "—";
 
       summaryEl.innerHTML =
-        `What is the probability of recession? As of <strong>${asOfDate}</strong>, the Corporate Activity Tracker estimates the probability that the U.S. economy is currently in recession at <strong>${pct(concurrent)}</strong>. ` +
+        `What is the probability of recession? As of ${asOfDate}, the Corporate Activity Tracker estimates the probability that the U.S. economy is currently in recession at <strong>${pct(concurrent)}</strong>. ` +
         `Its recession probability forecasts are <strong>${pct(lead1m)}</strong> for the next month, <strong>${pct(lead3m)}</strong> for the next quarter, and <strong>${pct(lead6m)}</strong> for the next six months, based on aggregate corporate activity.`;
     }
 
